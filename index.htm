@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>YeşilZeytin Zeytinyağı</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary: #698d3e;
+            --secondary: #f3f9ec;
+            --text: #222;
+            --bg: #fff;
+            --accent: #d1e5b0;
+            --danger: #b82d1f;
+            --fav: #e6a536;
+            --fav-bg: #fff7e2;
+            --shadow: 0 2px 12px #c0d9b1;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 24px 0 17px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: var(--shadow);
+        }
+        
+        header h1 {
+            font-size: 2.3em;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+        
+        nav {
+            margin: 17px 0 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 500;
+            font-size: 1.08em;
+            transition: color .2s;
+            padding: 5px 7px;
+            border-radius: 6px;
+        }
+        
+        nav a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        .cart-btn,
+        .fav-btn {
+            background: #fff;
+            color: var(--primary);
+            border: none;
+            font-weight: 700;
+            border-radius: 9px;
+            padding: 6px 18px;
+            font-size: 1em;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: background .2s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .cart-btn .cart-count,
+        .fav-btn .fav-count {
+            background: var(--danger);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.85em;
+            padding: 2px 7px;
+            position: absolute;
+            top: -6px;
+            right: -11px;
+            font-weight: bold;
+            box-shadow: 0 1px 6px #a0a0a0;
+        }
+        
+        .fav-btn {
+            color: var(--fav);
+            margin-left: 7px;
+            background: var(--fav-bg);
+            border: 1px solid var(--fav);
+        }
+        
+        .fav-btn .fav-count {
+            background: var(--fav);
+            right: -13px;
+        }
+        
+        .hero {
+            background: linear-gradient(90deg, var(--secondary) 0%, #f8fbe8 100%);
+            padding: 40px 0 20px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2em;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1.15em;
+            color: #333;
+            max-width: 680px;
+            margin: 0 auto 22px auto;
+        }
+        
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin: 32px 0;
+        }
+        
+        .gallery img {
+            width: 240px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #bbb;
+            transition: transform .2s;
+            cursor: pointer;
+            background: #e7f3d5;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.045);
+            box-shadow: 0 4px 24px #aaa;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 36px 0 18px 0;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 26px;
+            margin: 0 0 36px 0;
+            padding: 0 18px;
+        }
+        
+        .product-card {
+            background: var(--accent);
+            border-radius: 10px;
+            box-shadow: 0 2px 12px #d4d4d4;
+            padding: 18px 18px 14px 18px;
+            text-align: left;
+            transition: box-shadow .2s, transform .2s;
+            cursor: pointer;
+            border: 1px solid #b4e38f;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 230px;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 4px 24px #b0b0b0;
+            transform: translateY(-2px) scale(1.02);
+            border-color: var(--primary);
+        }
+        
+        .product-card h3 {
+            margin-top: 0;
+            margin-bottom: 4px;
+            color: var(--primary);
+            font-size: 1.13em;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        .product-card p {
+            font-size: 1em;
+            color: #444;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        
+        .product-details {
+            font-size: 0.98em;
+            margin-bottom: 7px;
+            color: #4c6c2c;
+            cursor: pointer;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--danger);
+            font-size: 1.12em;
+            margin-bottom: 7px;
+            cursor: pointer;
+        }
+        
+        .product-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        
+        .add-cart-btn,
+        .add-fav-btn,
+        .details-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+            box-shadow: 0 2px 8px #b8d4a8;
+        }
+        
+        .add-fav-btn {
+            background: var(--fav);
+            color: #fff;
+            box-shadow: 0 2px 8px #ffd580;
+        }
+        
+        .add-cart-btn:hover {
+            background: #46672a;
+        }
+        
+        .add-fav-btn:hover {
+            background: #c98e2a;
+        }
+        
+        .details-btn {
+            background: var(--secondary);
+            color: var(--primary);
+            border: 1px solid #8abb66;
+            box-shadow: none;
+            font-weight: 500;
+            padding: 7px 11px;
+        }
+        
+        .details-btn:hover {
+            background: #eafbe1;
+        }
+        
+        .about,
+        .contact {
+            max-width: 620px;
+            margin: 0 auto 38px auto;
+            background: #f8fafc;
+            padding: 22px 18px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #eee;
+        }
+        
+        .about p,
+        .contact p {
+            font-size: 1.07em;
+            color: #333;
+            margin-bottom: 0;
+        }
+        
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 14px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+            background: #fff;
+            resize: vertical;
+        }
+        
+        .contact button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.08em;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background .2s;
+        }
+        
+        .contact button:hover {
+            background: #46672a;
+        }
+        
+        footer {
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 14px;
+            font-size: 1.05em;
+            margin-top: 30px;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+        /* Sepet paneli */
+        
+        #cartPanel,
+        #favPanel {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 340px;
+            max-width: 95vw;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -2px 0 18px #a0b990c7;
+            z-index: 9998;
+            transform: translateX(100%);
+            transition: transform .3s;
+            display: flex;
+            flex-direction: column;
+            border-top-left-radius: 18px;
+            border-bottom-left-radius: 18px;
+        }
+        
+        #cartPanel.open,
+        #favPanel.open {
+            transform: translateX(0);
+        }
+        
+        #cartPanel h2,
+        #favPanel h2 {
+            background: var(--primary);
+            color: #fff;
+            margin: 0;
+            padding: 16px;
+            border-top-left-radius: 18px;
+            font-size: 1.3em;
+        }
+        
+        #favPanel h2 {
+            background: var(--fav);
+        }
+        
+        #cartItems,
+        #favItems {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            font-size: 1em;
+        }
+        
+        .cart-item,
+        .fav-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 13px;
+            background: #f6fbe8;
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        
+        .fav-item {
+            background: var(--fav-bg);
+        }
+        
+        .cart-item-title,
+        .fav-item-title {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .fav-item-title {
+            color: var(--fav);
+        }
+        
+        .cart-item-qty {
+            color: #444;
+            font-size: 0.95em;
+            margin-left: 6px;
+        }
+        
+        .cart-item-remove,
+        .fav-item-remove {
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 2px 10px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        
+        .cart-item-remove:hover,
+        .fav-item-remove:hover {
+            background: #e73e25;
+        }
+        
+        #cartTotal,
+        #favTotal {
+            font-weight: bold;
+            font-size: 1.15em;
+            color: var(--danger);
+            margin: 12px 0 0 0;
+            padding: 8px 16px;
+            border-top: 1px solid #e1e1e1;
+            background: #f8fafc;
+        }
+        
+        #favTotal {
+            color: var(--fav);
+        }
+        
+        #closeCartBtn,
+        #closeFavBtn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 0 0 18px 0;
+            padding: 6px 18px;
+            font-size: 0.97em;
+            cursor: pointer;
+            align-self: flex-end;
+            margin: 8px 15px 12px 0;
+            font-weight: 500;
+            box-shadow: 0 2px 8px #b8d4a8;
+            transition: background .2s;
+        }
+        
+        #closeCartBtn:hover,
+        #closeFavBtn:hover {
+            background: #46672a;
+        }
+        
+        #closeFavBtn {
+            background: var(--fav);
+        }
+        
+        #closeFavBtn:hover {
+            background: #c98e2a;
+        }
+        /* Product modal */
+        
+        #productModal {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(40, 60, 20, .86);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+        
+        #productModalContent {
+            background: #fff;
+            border-radius: 18px;
+            max-width: 420px;
+            width: 100%;
+            padding: 28px 20px 15px 20px;
+            box-shadow: 0 8px 48px #223;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            animation: fadeIn .3s;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        #closeProductModal {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 2.1em;
+            color: var(--danger);
+            cursor: pointer;
+            font-weight: bold;
+            background: none;
+            border: none;
+        }
+        
+        #productModalContent h3 {
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+        
+        #productModalContent .product-price {
+            color: var(--danger);
+            margin-bottom: 7px;
+        }
+        
+        #productModalContent .product-details {
+            color: #4c6c2c;
+        }
+        
+        #productModalContent .product-desc {
+            margin-bottom: 12px;
+        }
+        
+        #productModalContent .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+            justify-content: flex-end;
+        }
+        /* Galeri modalı */
+        
+        #galleryModal {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(30, 40, 20, .8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+        
+        #galleryModal img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 16px;
+            box-shadow: 0 6px 36px #223;
+        }
+        
+        #galleryModal span {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            font-size: 2.6em;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 1.3em;
+            }
+            .gallery img {
+                width: 95vw;
+                height: 120px;
+            }
+            .about,
+            .contact {
+                padding: 18px 6px;
+            }
+            .products {
+                padding: 0 2vw;
+            }
+            #cartPanel,
+            #favPanel {
+                width: 98vw;
+            }
+            #productModalContent {
+                max-width: 98vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>YeşilZeytin Zeytinyağı</h1>
+        <nav>
+            <a href="#galeri">Galeri</a>
+            <a href="#urunler">Ürünler</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#iletisim">İletişim</a>
+            <button class="fav-btn" onclick="openFav()" id="favBtn">
+        <span style="font-size:1.15em;">★</span> Favoriler <span class="fav-count" id="favCount">0</span>
+      </button>
+            <button class="cart-btn" onclick="openCart()" id="cartBtn">
+        Sepetim <span class="cart-count" id="cartCount">0</span>
+      </button>
+        </nav>
+    </header>
+    <section class="hero">
+        <h2>Doğadan Sofranıza Sağlık ve Lezzet</h2>
+        <p>YeşilZeytin olarak, 2005 yılından bu yana Bodrum’un bereketli topraklarından elde ettiğimiz tamamen doğal ve katkısız zeytinlerle, yüksek kaliteli zeytinyağı üretiminde Ege’nin eşsiz lezzetini Türkiye’nin ve dünyanın dört bir yanına gururla taşıyoruz.
+            Aile geleneğimizden aldığımız güçle, her damlada Bodrum’un mis kokulu havasını, güneşini ve toprağını sofralarınıza sunuyoruz. Üretimde doğallıktan, kaliteden ve şeffaflıktan asla ödün vermiyoruz; zeytinlerimizin her biri özenle seçiliyor,
+            geleneksel yöntemlerle ve titizlikle işleniyor. Sağlıklı yaşamı destekleyen, vitamin ve antioksidan açısından zengin zeytinyağlarımızla, Ege’nin binlerce yıllık zeytinyağı kültürünü modern dünyaya taşıyoruz. YeşilZeytin ailesi olarak, sizlere
+            sadece bir yağ değil, Bodrum’un ruhunu ve doğasını sunuyoruz. Her şişede bir aile sıcaklığı, her damlada Ege’nin huzuru ve sağlık dolu bir yaşam var!</p>
+    </section>
+    <div id="galeri" class="section-title">Galeri</div>
+    <div class="gallery">
+        <img src="zeytinilik.jpg" alt="Zeytinlik">
+        <img src="yeşilzeytingörsel1.jpg" alt="Zeytinyağı Şişesi">
+        <img src="dalındazeytin.jpg" alt="Dalında Zeytin">
+        <img src="zeytinyağıekmek.jpg" alt="Zeytinyağı ve Ekmek">
+    </div>
+    <div id="urunler" class="section-title">Ürünler</div>
+    <div class="products" id="products"></div>
+    <div id="hakkimizda" class="section-title">Hakkımızda</div>
+    <div class="about">
+        <p>YeşilZeytin; 2005 yılından bu yana doğal, katkısız ve yüksek kaliteli zeytinyağı üretimiyle Ege'nin lezzetini Türkiye'ye ve dünyaya ulaştırıyor. Aile işletmesi olarak her damlada doğallığı ve sağlığı ön plana çıkarıyoruz.</p>
+    </div>
+    <div id="iletisim" class="section-title">İletişim</div>
+    <div class="contact">
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Adınız" required>
+            <input type="email" id="email" placeholder="E-posta" required>
+            <textarea id="message" rows="4" placeholder="Mesajınız" required></textarea>
+            <button type="submit">Gönder</button>
+            <p id="contactResult" style="color:var(--primary);font-weight:600;margin-top:10px;"></p>
+        </form>
+    </div>
+    <footer>
+        &copy; 2025 YeşilZeytin Zeytinyağı. Tüm hakları saklıdır.
+    </footer>
+    <!-- Sepet Paneli -->
+    <div id="cartPanel">
+        <h2>Sepetim</h2>
+        <div id="cartItems"></div>
+        <div id="cartTotal"></div>
+        <button id="closeCartBtn" onclick="closeCart()">Kapat</button>
+    </div>
+    <!-- Favoriler Paneli -->
+    <div id="favPanel">
+        <h2>Favorilerim</h2>
+        <div id="favItems"></div>
+        <div id="favTotal"></div>
+        <button id="closeFavBtn" onclick="closeFav()">Kapat</button>
+    </div>
+    <!-- Ürün Modalı -->
+    <div id="productModal" style="display:none;">
+        <div id="productModalContent"></div>
+    </div>
+    <!-- Galeri Modalı -->
+    <div id="galleryModal" style="display:none;"></div>
+    <script>
+        // Ürünler
+        const productList = [{
+            id: 1,
+            name: "Natürel Sızma Zeytinyağı",
+            desc: "Ege’nin güneşiyle olgunlaşan Bodrum zeytinlerinden elde edilen Natürel Sızma Zeytinyağımız, soğuk sıkım yöntemiyle işlenir. Tamamen katkısız ve saf formuyla sofralara gelir. Zengin polifenol ve antioksidan içeriğiyle bağışıklığı destekler, kalp ve damar sağlığını korur..",
+            details: "500 ml, 1 lt ve 2 lt seçenekleriyle | Asit oranı: <0.8%",
+            price: 320,
+            img: "naturelzeytinyağı.jpg"
+        }, {
+            id: 2,
+            name: "Erken Hasat Zeytinyağı",
+            desc: "Erken dönemde toplanan zeytinlerden, düşük asit oranı ve zengin aromasıyla özel seri.",
+            details: "500 ml | Asit oranı: <0.4% | Sınırlı stok",
+            price: 390,
+            img: "erkenhasatzeytinyağı.jpg"
+        }, {
+            id: 3,
+            name: "Limonlu Zeytinyağı",
+            desc: "Doğal limon ile harmanlanmış, salatalar ve mezeler için ferah bir tat.",
+            details: "250 ml | Katkısız doğal aroma",
+            price: 190,
+            img: "Limonlu Zeytinyağı.jpg"
+        }, {
+            id: 4,
+            name: "Taş Baskı Zeytinyağı",
+            desc: "Klasik yöntemlerle taş baskı üretim, nostaljik lezzet arayanlara özel.",
+            details: "1 lt | Geleneksel taş baskı | Yoğun aroma",
+            price: 420,
+            img: "Taş Baskı Zeytinyağı.jpg"
+        }];
+        // Ürünleri yazdır
+        function renderProducts() {
+            const container = document.getElementById('products');
+            container.innerHTML = '';
+            productList.forEach(p => {
+                container.innerHTML += `
+          <div class="product-card" data-id="${p.id}">
+            <h3 onclick="showProductModal(${p.id})">${p.name}</h3>
+            <p onclick="showProductModal(${p.id})">${p.desc}</p>
+            <div class="product-details" onclick="showProductModal(${p.id})">${p.details}</div>
+            <div class="product-price" onclick="showProductModal(${p.id})">${p.price} ₺</div>
+            <div class="product-actions">
+              <button class="add-cart-btn" onclick="addToCart(${p.id});event.stopPropagation()">Sepete Ekle</button>
+              <button class="add-fav-btn" onclick="addToFav(${p.id});event.stopPropagation()">★ Favori</button>
+              <button class="details-btn" onclick="showProductModal(${p.id});event.stopPropagation()">Detay</button>
+            </div>
+          </div>
+        `;
+            });
+        }
+        // Sepet
+        let cart = [];
+
+        function addToCart(id) {
+            const prod = productList.find(x => x.id === id);
+            const found = cart.find(x => x.id === id);
+            if (found) found.qty += 1;
+            else cart.push({...prod,
+                qty: 1
+            });
+            updateCartCount();
+            showAddAlert(prod.name);
+        }
+
+        function showAddAlert(name) {
+            let btn = document.getElementById('cartBtn');
+            btn.style.background = "#cfff3a";
+            btn.textContent = `${name} eklendi!`;
+            setTimeout(() => {
+                btn.style.background = "";
+                btn.innerHTML = `Sepetim <span class="cart-count" id="cartCount">${cartCount()}</span>`;
+            }, 950);
+        }
+
+        function cartCount() {
+            return cart.reduce((a, b) => a + b.qty, 0);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cartCount();
+        }
+
+        function openCart() {
+            renderCart();
+            document.getElementById('cartPanel').classList.add('open');
+        }
+
+        function closeCart() {
+            document.getElementById('cartPanel').classList.remove('open');
+        }
+
+        function removeCartItem(id) {
+            cart = cart.filter(x => x.id !== id);
+            renderCart();
+            updateCartCount();
+        }
+
+        function changeCartQty(id, d) {
+            const item = cart.find(x => x.id === id);
+            if (!item) return;
+            item.qty += d;
+            if (item.qty < 1) item.qty = 1;
+            renderCart();
+            updateCartCount();
+        }
+
+        function renderCart() {
+            const itemsDiv = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = "<p>Sepetiniz boş.</p>";
+                document.getElementById('cartTotal').textContent = "";
+                return;
+            }
+            itemsDiv.innerHTML = "";
+            cart.forEach(item => {
+                itemsDiv.innerHTML += `
+          <div class="cart-item">
+            <span>
+              <span class="cart-item-title">${item.name}</span>
+              <span class="cart-item-qty">x${item.qty}</span>
+            </span>
+            <span>
+              <button class="cart-item-remove" onclick="removeCartItem(${item.id})">Sil</button>
+              <button onclick="changeCartQty(${item.id},-1)" style="background:#eee;color:#222;border-radius:5px;padding:2px 8px;font-size:1em;">-</button>
+              <button onclick="changeCartQty(${item.id},1)" style="background:#eee;color:#222;border-radius:5px;padding:2px 8px;font-size:1em;">+</button>
+              <span>${item.price * item.qty} ₺</span>
+            </span>
+          </div>
+        `;
+            });
+            const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+            document.getElementById('cartTotal').textContent = "Toplam: " + total + " ₺";
+        }
+        // Favoriler
+        let favs = [];
+
+        function addToFav(id) {
+            const prod = productList.find(x => x.id === id);
+            if (favs.find(x => x.id === id)) return showFavAlert(prod.name, true);
+            favs.push(prod);
+            updateFavCount();
+            showFavAlert(prod.name, false);
+        }
+
+        function favCount() {
+            return favs.length;
+        }
+
+        function updateFavCount() {
+            document.getElementById('favCount').textContent = favCount();
+        }
+
+        function openFav() {
+            renderFav();
+            document.getElementById('favPanel').classList.add('open');
+        }
+
+        function closeFav() {
+            document.getElementById('favPanel').classList.remove('open');
+        }
+
+        function removeFavItem(id) {
+            favs = favs.filter(x => x.id !== id);
+            renderFav();
+            updateFavCount();
+        }
+
+        function renderFav() {
+            const itemsDiv = document.getElementById('favItems');
+            if (favs.length === 0) {
+                itemsDiv.innerHTML = "<p>Favori listeniz boş.</p>";
+                document.getElementById('favTotal').textContent = "";
+                return;
+            }
+            itemsDiv.innerHTML = "";
+            favs.forEach(item => {
+                itemsDiv.innerHTML += `
+          <div class="fav-item">
+            <span>
+              <span class="fav-item-title">${item.name}</span>
+            </span>
+            <span>
+              <button class="fav-item-remove" onclick="removeFavItem(${item.id})">Sil</button>
+              <span>${item.price} ₺</span>
+            </span>
+          </div>
+        `;
+            });
+            const total = favs.reduce((a, b) => a + b.price, 0);
+            document.getElementById('favTotal').textContent = "Toplam: " + total + " ₺";
+        }
+
+        function showFavAlert(name, already) {
+            let btn = document.getElementById('favBtn');
+            btn.style.background = "#ffe3a3";
+            btn.textContent = already ? `${name} zaten favorilerde!` : `${name} favorilere eklendi!`;
+            setTimeout(() => {
+                btn.style.background = "";
+                btn.innerHTML = `<span style="font-size:1.15em;">★</span> Favoriler <span class="fav-count" id="favCount">${favCount()}</span>`;
+            }, 1000);
+        }
+        // Ürün modalı
+        function showProductModal(id) {
+            const p = productList.find(x => x.id === id);
+            if (!p) return;
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('productModalContent');
+            content.innerHTML = `
+        <button id="closeProductModal" onclick="closeProductModal()">&times;</button>
+        <h3>${p.name}</h3>
+        <img src="${p.img}" alt="${p.name}" style="width:100%;border-radius:12px;box-shadow:0 2px 12px #bbb;margin:10px 0;">
+        <div class="product-price">${p.price} ₺</div>
+        <div class="product-details">${p.details}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-actions">
+          <button class="add-cart-btn" onclick="addToCart(${p.id});closeProductModal();">Sepete Ekle</button>
+          <button class="add-fav-btn" onclick="addToFav(${p.id});closeProductModal();">★ Favori</button>
+        </div>
+      `;
+            modal.style.display = "flex";
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = "none";
+        }
+        // Form
+        document.getElementById('contactForm').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('contactResult').textContent = "Teşekkürler! Mesajınız gönderildi.";
+            setTimeout(() => document.getElementById('contactResult').textContent = "", 3000);
+            this.reset();
+        };
+        // Galeri modalı
+        document.querySelectorAll('.gallery img').forEach(img => {
+            img.onclick = function() {
+                const modal = document.getElementById('galleryModal');
+                modal.innerHTML = `<img src="${this.src}" alt="${this.alt}"><span onclick="closeGalleryModal()">&times;</span>`;
+                modal.style.display = "flex";
+            }
+        });
+
+        function closeGalleryModal() {
+            document.getElementById('galleryModal').style.display = "none";
+        }
+        // Arka plan tıklayınca modalları kapat
+        document.getElementById('productModal').onclick = function(e) {
+            if (e.target === this) closeProductModal();
+        };
+        document.getElementById('galleryModal').onclick = function(e) {
+            if (e.target === this) closeGalleryModal();
+        };
+        // Başlat
+        renderProducts();
+        updateCartCount();
+        updateFavCount();
+    </script>
+</body>
+
+</html>
